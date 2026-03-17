@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>By @HUGALO</title>
+    <link rel="icon" type="image/png" href="HUGALO.png">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,600,700,800" rel="stylesheet" />
+    <link href="assets/nucleo-icons.css" rel="stylesheet" />
+    <link href="assets/style.css?v=1.0.0" rel="stylesheet" />
+    <link href="assets/demo.css" rel="stylesheet" />
+    
+    <style>
+      body {
+        background-color: #121212; /* Cor de fundo escura */
+        color: #e0e0e0; /* Texto em cor clara */
+      }
+      .card {
+        background-color: #1e1e1e; /* Cor de fundo do cartão */
+        border: 1px solid #333; /* Borda do cartão */
+      }
+      .form-control {
+        background-color: #2c2c2c; /* Fundo do textarea */
+        color: #e0e0e0; /* Texto do textarea */
+        border: 1px solid #555; /* Borda do textarea */
+      }
+      .form-control::placeholder {
+        color: #aaa; /* Cor do placeholder */
+      }
+      .btn-success {
+        background-color: #4caf50; /* Cor do botão "START" */
+        border-color: #388e3c; /* Borda do botão "START" */
+      }
+      .btn-danger {
+        background-color: #f44336; /* Cor do botão "STOP" */
+        border-color: #d32f2f; /* Borda do botão "STOP" */
+      }
+      .badge {
+        color: #fff; /* Texto das badges */
+      }
+      .badge-danger {
+        background-color: #d32f2f; /* Cor da badge de reprovadas */
+      }
+      .badge-success {
+        background-color: #388e3c; /* Cor da badge de aprovadas */
+      }
+      .badge-info {
+        background-color: #2196f3; /* Cor da badge de testadas */
+      }
+      .badge-primary {
+        background-color: #1976d2; /* Cor da badge de carregadas */
+      }
+    </style>
+  </head>
+  <body>
+<!-- Import Montserrat Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+
+<!-- Popup Join Channel -->
+<div id="popup-join" style="
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: #000000ee;
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.4s ease-in-out;
+  font-family: 'Montserrat', sans-serif;
+">
+  <style>
+    #popup-join h3 {
+      color: #ddd;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 0 0 10px 0;
+    }
+    #popup-join p {
+      color: #aaa;
+      font-size: 1rem;
+      margin: 0 0 25px 0;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+    #popup-join .popup-container {
+      background: #121212;
+      border-radius: 14px;
+      padding: 30px 35px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 0 20px rgba(0,0,0,0.9);
+      text-align: center;
+      border: 1px solid #222;
+    }
+    #popup-join .icon-lock {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      color: #666;
+    }
+    #popup-join .btns {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: nowrap;
+    }
+
+    /* Botões simétricos, lado a lado e com texto bold */
+    #popup-join .btn {
+      width: 180px;
+      padding: 13px 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      user-select: none;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: #285430;
+      color: #d4e7d4;
+      transition: background-color 0.25s ease;
+      font-family: 'Montserrat', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    #popup-join .btn:hover {
+      background-color: #1f4022;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+
+  <div class="popup-container" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-desc">
+    <div class="icon-lock" aria-hidden="true">👑</div>
+    <h3 id="popup-title">Your are Premium!</h3>
+    <p id="popup-desc">Thank you for your preference!</p>
+
+    <div class="btns">
+      <a href="https://t.me/HUGALOS" target="_blank" rel="noopener" class="btn" tabindex="0">
+        CHANNEL
+      </a>
+      <button onclick="fecharPopup()" class="btn" tabindex="0">
+        DONE
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function fecharPopup() {
+    const popup = document.getElementById('popup-join');
+    if (popup) {
+      popup.style.animation = 'fadeOut 0.3s ease forwards';
+      setTimeout(() => popup.remove(), 300);
+    }
+  }
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes fadeOut {
+      from {opacity: 1;}
+      to {opacity: 0; visibility: hidden;}
+    }
+  `;
+  document.head.appendChild(style);
+</script>
+
+<div class="col-md-10 mt-4 mx-auto" style="max-width: 1000px;">
+  <div class="row" style="display: flex; align-items: stretch;">
+    <div class="col-md-8">
+      <div class="card h-70"> <!-- Força o card a ocupar 100% da altura da linha -->
+        <div class="card-body text-center d-flex flex-column">
+          <h3 class="title mb-1">
+            CC CHECKER BY 
+            <a href="https://t.me/HUGALO" target="_blank" style="color: #00acee; font-weight: bold; text-decoration: none;">
+              @HUGALO
+            </a>
+          </h3>
+          <textarea
+            class="form-control text-center form-checker mb-3"
+            style="height: 350px;"
+            placeholder="THIS CHECKER TEST CCN/CVV CARDS
+0000000000000000|00|0000|000
+TEST UP TO 1.000 CARDS AT A TIME"></textarea>
+
+<div style="display: flex; justify-content: center; gap: 20px; margin-bottom: 15px; flex-wrap: wrap;">
+  <select
+    id="api-Selector"
+    class="form-control text-center"
+    style="width: 270px; background-color: #2c2c2c; color: #fff; border: 1px solid #555;">
+      <option value="paypal.php">🟢 Paypal Charge $0.10 (CVV/CCN)</option>
+      <option value="api.php">🟢 Stripe Auth (CVV/CCN)</option>
+  </select>
+
+  <select
+    id="threads-selector"
+    class="form-control text-center"
+    style="width: 270px; background-color: #2c2c2c; color: #fff; border: 1px solid #555;">
+    <option value="1">🔄 1x Thread</option>
+    <option value="3">🔄 3x Threads</option>
+  </select>
+</div>
+<!-- Campo de Cookie Amazon (invisível inicialmente) -->
+<div class="form-group mb-3" id="cookie-amazon" style="display: none;">
+  <input
+    type="text"
+    id="input-cookie"
+    class="form-control text-center"
+    placeholder="Enter Cookie for Amazon Auth" />
+</div>
+
+<!-- Campo de Domain Shopify (invisível inicialmente) -->
+<div class="form-group mb-3" id="autosf-link" style="display: none;">
+  <input
+    type="text"
+    id="input-site"
+    class="form-control text-center"
+    placeholder="Add a shopify website, add more than one using site.com|site2.com|site3.com" />
+</div>
+
+          <div class="d-flex justify-content-between">
+            <button class="btn btn-dark btn-play text-white w-50 mr-1" type="button">
+              <i class="fa fa-play"></i> START
+            </button>
+            <button class="btn btn-dark btn-stop text-white w-50 ml-1" type="button" disabled>
+              <i class="fa fa-stop"></i> STOP
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Área lateral: status badges -->
+    <div class="col-md-4">
+      <div class="card h-90">
+        <div class="card-body">
+          <h5 class="mb-2">
+            <i class="fa fa-check"></i> APPROVED:
+            <span class="badge badge-success float-right aprovadas">0</span>
+          </h5>
+          <hr />
+          <h5 class="mb-2">
+            <i class="fa fa-times"></i> DECLINED:
+            <span class="badge badge-danger float-right reprovadas">0</span>
+          </h5>
+          <hr />
+          <h5 class="mb-2">
+            <i class="fa fa-sync-alt"></i> TESTED:
+            <span class="badge badge-info float-right testadas">0</span>
+          </h5>
+          <hr />
+          <h5 class="mb-2">
+            <i class="fa fa-share-square"></i> LOADED:
+            <span class="badge badge-primary float-right carregadas">0</span>
+          </h5>
+          <hr />
+          <h5>
+            <i class="fas fa-coins"></i> CREDITS:
+            <span
+              id="credits-value"
+              class="badge float-right"
+              style="background-color: black; color: white; font-weight: bold;">0</span>
+          </h5>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Linha abaixo: listas aprovadas e reprovadas -->
+  <div class="row mt-0">
+    <!-- Cards aprovados -->
+    <div class="col-xl-12 mb-0">
+      <div class="card">
+        <div class="card-body">
+          <div class="float-right mb-2">
+            <button class="btn btn-success btn-sm btn-copy" type="button"><i class="fa fa-copy"></i></button>
+            <button class="btn btn-danger btn-sm btn-trash-aprovadas" type="button"><i class="fa fa-trash"></i></button>
+            <button class="btn btn-primary btn-sm show-lives" type="button"><i class="fa fa-eye-slash"></i></button>
+          </div>
+          <h4 class="mb-3">
+            <i class="fa fa-check text-success"></i> CARDS APPROVED
+          </h4>
+          <div id="lista_aprovadas"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Cards reprovados -->
+    <div class="col-xl-12 mb-0">
+      <div class="card">
+        <div class="card-body">
+          <div class="float-right mb-2">
+            <button class="btn btn-success btn-sm btn-copy-reprovadas" type="button"><i class="fa fa-copy"></i></button>
+            <button class="btn btn-danger btn-sm btn-trash" type="button"><i class="fa fa-trash"></i></button>
+<button class="btn btn-primary btn-sm show-dies" type="button"><i class="fa fa-eye"></i></button>
+          </div>
+          <h4 class="mb-3">
+            <i class="fa fa-times text-danger"></i> CARDS DECLINED
+          </h4>
+          <div id="lista_reprovadas"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+<script src="assets/jquery.min.js" type="text/javascript"></script>
+<script>
+    
+// Mostra/oculta o campo do Cookie quando amazon.php é selecionado
+$('#api-Selector').on('change', function () {
+  const sel = this.value;
+  // Amazon cookie
+  if (sel === 'amazon.php') { $('#cookie-amazon').slideDown(); }
+    else { $('#cookie-amazon').slideUp(); }
+  // Shopify domain
+  if (sel === 'autosf.php') { $('#autosf-link').slideDown(); }
+    else { $('#autosf-link').slideUp(); }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  async function atualizarCredits() {
+    try {
+     const res = await fetch('credits.txt', { cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      document.getElementById('credits-value').innerText = (await res.text()).trim();
+    } catch {
+      document.getElementById('credits-value').innerText = 'Erro';
+    }
+  }
+  atualizarCredits();
+  setInterval(atualizarCredits, 5000);
+
+  var live = new Audio('blob.mp3');
+  var limite = new Audio('macaco.mp3');
+  var isTesting = false; // Controle de estado para verificar se o teste está em andamento
+  var stopRequested = false; // Controle para solicitar a parada do teste
+  var activeRequests = []; // Guardar requisições ativas
+$(document).ready(function() {
+  // referência aos sons
+  var live = new Audio('blob.mp3');
+  var limite = new Audio('macaco.mp3');
+
+  // atualiza créditos sem cache
+  function atualizarCredits() {
+    fetch('credits.txt?nocache=' + Date.now())
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(txt => $('#credits-value').text(txt.trim()))
+      .catch(() => $('#credits-value').text('Erro'));
+  }
+  atualizarCredits();
+  setInterval(atualizarCredits, 5000);
+
+  // toggle campo Amazon / Shopify
+  $('#api-Selector').on('change', function() {
+    $(this).val() === 'amazon.php' ? $('#cookie-amazon').slideDown() : $('#cookie-amazon').slideUp();
+    $(this).val() === 'autosf.php'   ? $('#autosf-link').slideDown()   : $('#autosf-link').slideUp();
+  });
+
+  // mostrar/ocultar listas
+  $('.show-lives').click(function() {
+    const t = $(this).attr('type');
+    $('#lista_aprovadas').slideToggle();
+    $(this)
+      .attr('type', t==='show'?'hidden':'show')
+      .html(t==='show'?'<i class="fa fa-eye"></i>':'<i class="fa fa-eye-slash"></i>');
+  });
+  $('.show-dies').click(function() {
+    const t = $(this).attr('type');
+    $('#lista_reprovadas').slideToggle();
+    $(this)
+      .attr('type', t==='show'?'hidden':'show')
+      .html(t==='show'?'<i class="fa fa-eye"></i>':'<i class="fa fa-eye-slash"></i>');
+  });
+
+  // limpar listas
+  $('.btn-trash').click(function() {
+    Swal.fire({
+      title: 'The list of declined cards has been cleared!',
+      icon: 'success',
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end',
+      timer: 4000
+    });
+    $('#lista_reprovadas').empty();
+  });
+  $('.btn-trash-aprovadas').click(function() {
+    Swal.fire({
+      title: 'The list of approved cards has been cleared!',
+      icon: 'success',
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end',
+      timer: 4000
+    });
+    $('#lista_aprovadas').empty();
+    $('.aprovadas').text('0');
+  });
+
+  // copiar listas
+  $('.btn-copy').click(function() {
+    Swal.fire({
+      title: 'The list of approved cards has been copied!',
+      icon: 'success',
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end',
+      timer: 4000
+    });
+    navigator.clipboard.writeText($('#lista_aprovadas').text());
+  });
+  $('.btn-copy-reprovadas').click(function() {
+    Swal.fire({
+      title: 'The list of declined cards has been copied!',
+      icon: 'success',
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end',
+      timer: 4000
+    });
+    navigator.clipboard.writeText($('#lista_reprovadas').text());
+  });
+
+  // controle de threads
+  let isTesting = false,
+      stopReq   = false,
+      activeRequests = [];
+
+  // START
+  $('.btn-play').click(function() {
+    if (isTesting) return;
+    isTesting = true;
+    stopReq  = false;
+
+    // 1) formata e remove expirados
+    const raw = $('.form-checker').val().trim().split('\n'),
+          fmt = [];
+    raw.forEach(l => {
+      const m = l.match(/(\d{13,16})\D*(\d{1,2})\D*(\d{2,4})\D*(\d{3,4})/);
+      if (!m) return;
+      const cc = m[1],
+            mm = m[2].padStart(2,'0'),
+            yyRaw = m[3],
+            yy = yyRaw.length===4 ? yyRaw : '20'+yyRaw,
+            cvv = m[4],
+            year=+yy, mon=+mm;
+      if (year>2025 || (year===2025 && mon>=6)) {
+        const f = `${cc}|${mm}|${yy}|${cvv}`;
+        if (f.length <= 28) fmt.push(f);
+      }
+    });
+    $('.form-checker').val(fmt.join('\n'));
+
+    // 2) valida lista não vazia
+    const lista = $('.form-checker').val().trim();
+    if (!lista) {
+      Swal.fire({
+        title: 'The card list is empty.',
+        icon: 'error',
+        showConfirmButton: false,
+        toast: true,
+        position: 'top-end',
+        timer: 4000
+      });
+      isTesting = false;
+      return;
+    }
+
+    // 3) inicia teste
+    Swal.fire({
+      title: 'Starting test, please wait.',
+      icon: 'success',
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end',
+      timer: 4000
+    });
+    const arr = lista.split('\n'),
+          total = arr.length;
+    let lives = 0, dies = 0;
+    $('.carregadas').text(total);
+    $('.btn-play').prop('disabled', true);
+    $('.btn-stop').prop('disabled', false);
+
+    // 4) dispara threads
+    let idx = 0;
+    function processLine() {
+      if (idx >= total || stopReq) {
+        if (!activeRequests.length) {
+          Swal.fire({
+            title: 'Test is finished!',
+            icon: 'success',
+            showConfirmButton: false,
+            toast: true,
+            position: 'top-end',
+            timer: 4000
+          });
+          isTesting = false;
+          $('.btn-play').prop('disabled', false);
+          $('.btn-stop').prop('disabled', true);
+          stopReq = false;
+        }
+        return;
+      }
+      const data = arr[idx++],
+            api  = $('#api-Selector').val();
+      let url = api + '?lista=' + encodeURIComponent(data);
+      if (api === 'amazon.php') {
+        const c = $('#input-cookie').val().trim();
+        if (c) url += '&cookie=' + encodeURIComponent(c);
+      }
+      if (api === 'autosf.php') {
+        const sites = $('#input-site').val().split('|').map(s=>s.trim()).filter(Boolean);
+        if (sites.length) {
+          url += '&site=' + encodeURIComponent(sites[(idx-1) % sites.length]);
+        }
+      }
+      const req = $.ajax({
+        url,
+        success(ret) {
+          if (ret.includes('#Approved')) {
+            live.play();
+            Swal.fire({
+              title: '+1 Card Approved!',
+              icon: 'success',
+              showConfirmButton: false,
+              toast: true,
+              position: 'top-end',
+              timer: 3000
+            });
+            $('#lista_aprovadas').append(ret);
+            lives++;
+            $('.aprovadas').text(lives);
+          } else {
+            $('#lista_reprovadas').append(ret);
+            dies++;
+            $('.reprovadas').text(dies);
+          }
+          $('.testadas').text(lives + dies);
+          // remove primeira linha
+          const lines = $('.form-checker').val().split('\n');
+          lines.shift();
+          $('.form-checker').val(lines.join('\n'));
+        },
+        complete() {
+          activeRequests = activeRequests.filter(r => r !== req);
+          processLine();
+        }
+      });
+      activeRequests.push(req);
+    }
+    for (let t = 0; t < +$('#threads-selector').val(); t++) processLine();
+  });
+
+  // STOP
+  $('.btn-stop').click(function() {
+    stopReq = true;
+    activeRequests.forEach(r => r.abort());
+    activeRequests = [];
+    Swal.fire({
+      title: 'The test has been stopped!',
+      icon: 'error',
+      showConfirmButton: false,
+      toast: true,
+      position: 'top-end',
+      timer: 3000
+    });
+    isTesting = false;
+    $('.btn-play').prop('disabled', false);
+    $('.btn-stop').prop('disabled', true);
+  });
+});
+
+  function removelinha() {
+    var lines = $('.form-checker').val().split('\n');
+    lines.splice(0, 1);
+    $('.form-checker').val(lines.join("\n"));
+  }
+});
+
+function fecharPopup() {
+  document.getElementById('popup-join').style.display = 'none';
+}
+</script>
